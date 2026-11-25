@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 890" role="img" aria-label="Conceptual stylized robotic hand">
+<defs>
+ <linearGradient id="palm" x1=".05" y1="0" x2=".95" y2="1"><stop stop-color="#466359"/><stop offset=".53" stop-color="#28483f"/><stop offset="1" stop-color="#182e2a"/></linearGradient>
+ <linearGradient id="digit" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#54786b"/><stop offset=".42" stop-color="#304d44"/><stop offset="1" stop-color="#1b302c"/></linearGradient>
+ <linearGradient id="forearm" x1="0" y1="0" x2="1" y2=".65"><stop stop-color="#3b5a50"/><stop offset="1" stop-color="#1b3831"/></linearGradient>
+ <linearGradient id="glow" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#d7fb79"/><stop offset="1" stop-color="#7ee5bb"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="28"/></filter>
+</defs>
+<ellipse cx="380" cy="460" rx="245" ry="335" fill="#c9ff77" opacity=".045" filter="url(#blur)"/>
+<g stroke="#8cb1a0" stroke-width="3" fill="none" opacity=".18"><circle cx="390" cy="446" r="255" stroke-dasharray="5 13"/><circle cx="390" cy="446" r="204"/><path d="M100 447H675M385 90V807" stroke-dasharray="3 14"/></g>
+<g transform="translate(60 4) rotate(-5 348 490)" stroke-linejoin="round">
+  <!-- Forearm housing -->
+  <path d="M293 596 L476 587 L518 854 L273 854 Z" fill="url(#forearm)" stroke="#91b3a4" stroke-width="4"/>
+  <path d="M315 632 L460 625 L486 831 L303 834 Z" fill="#132e29" stroke="#8fb3a5" stroke-width="2"/>
+  <path d="M345 647 L365 816 M397 643 L398 818 M441 635 L459 815" fill="none" stroke="#ccef83" stroke-opacity=".65" stroke-width="4"/>
+  <path d="M318 691L470 677M323 744L477 729" fill="none" stroke="#8fb8a1" stroke-opacity=".3" stroke-width="2"/>
+  <rect x="334" y="754" width="118" height="37" rx="8" fill="#243e36" stroke="#a1c0b1" stroke-width="2"/><path d="M351 774h35" stroke="#d6ff7c" stroke-width="5"/><path d="M395 774h9" stroke="#d6ff7c" stroke-width="5"/><path d="M414 774h16" stroke="#d6ff7c" stroke-width="5"/>
+  <!-- Wrist coupler -->
+  <path d="M293 557 L480 550 L480 620 L291 628Z" fill="#1a312b" stroke="#9dbdac" stroke-width="4"/>
+  <path d="M312 564L459 558M312 611L462 607" stroke="#d5fd7b" stroke-width="4" stroke-opacity=".68"/>
+  <circle cx="322" cy="587" r="9" fill="#d3f579"/><circle cx="451" cy="580" r="9" fill="#d3f579"/>
+  <!-- Ring finger -->
+  <g transform="rotate(-8 343 405)"><rect x="307" y="160" width="68" height="280" rx="28" fill="url(#digit)" stroke="#9fbdad" stroke-width="4"/><path d="M313 248h56M313 331h56" stroke="#102f29" stroke-width="16"/><path d="M319 246h45M319 329h45" stroke="#d5ff7f" stroke-width="3"/><circle cx="342" cy="289" r="8" fill="#bedb9a"/><path d="M341 184v52M340 346v66" stroke="#b2deaa" stroke-opacity=".36" stroke-width="5"/></g>
+  <!-- Middle finger -->
+  <g transform="rotate(-1 408 400)"><rect x="374" y="112" width="69" height="325" rx="29" fill="url(#digit)" stroke="#a9c6b5" stroke-width="4"/><path d="M380 216h57M380 328h57" stroke="#102f29" stroke-width="16"/><path d="M385 215h48M385 327h48" stroke="#d5ff7f" stroke-width="3"/><circle cx="408" cy="272" r="8" fill="#bedb9a"/><path d="M408 137v63M408 348v72" stroke="#b2deaa" stroke-opacity=".35" stroke-width="5"/></g>
+  <!-- Index finger -->
+  <g transform="rotate(8 478 421)"><rect x="447" y="172" width="66" height="270" rx="29" fill="url(#digit)" stroke="#9fbfae" stroke-width="4"/><path d="M454 265h52M454 340h52" stroke="#102f29" stroke-width="16"/><path d="M460 264h40M460 339h40" stroke="#d5ff7f" stroke-width="3"/><circle cx="479" cy="297" r="8" fill="#bedb9a"/><path d="M477 193v57M479 357v72" stroke="#b2deaa" stroke-opacity=".35" stroke-width="5"/></g>
+  <!-- Pinkie, behind palm -->
+  <g transform="rotate(-17 272 436)"><rect x="242" y="248" width="58" height="225" rx="26" fill="url(#digit)" stroke="#8fb4a3" stroke-width="4"/><path d="M248 320h45M248 397h45" stroke="#102f29" stroke-width="15"/><path d="M253 320h33M253 397h33" stroke="#d5ff7f" stroke-width="3"/></g>
+  <!-- Palm body -->
+  <path d="M279 419 C301 404 343 411 373 409 L468 406 C496 411 525 427 531 453 L493 575 Q472 612 422 617 L336 625 Q301 619 293 590 L263 477 Q257 439 279 419Z" fill="url(#palm)" stroke="#a9c4b4" stroke-width="5"/>
+  <path d="M308 450L466 442L491 468L468 566L429 591L348 593L320 557Z" fill="#1b3830" stroke="#6e9585" stroke-width="3"/>
+  <path d="M339 463L441 458M339 576L437 572" stroke="#c6eb94" stroke-opacity=".42" stroke-width="4"/>
+  <path d="M342 481L356 554M394 474L400 566M445 474L435 554" stroke="#85bbaa" stroke-width="3" stroke-opacity=".7"/>
+  <circle cx="396" cy="524" r="39" fill="#152f27" stroke="#acd1a8" stroke-width="4"/><circle cx="396" cy="524" r="24" fill="#345f4d" stroke="#d5fa81" stroke-width="4"/><circle cx="396" cy="524" r="8" fill="#d6fb84"/>
+  <g fill="#bde79a"><circle cx="309" cy="449" r="8"/><circle cx="479" cy="445" r="8"/><circle cx="334" cy="589" r="7"/><circle cx="463" cy="576" r="7"/></g>
+  <!-- Thumb, in front -->
+  <g transform="rotate(-42 272 488)"><rect x="241" y="331" width="71" height="192" rx="32" fill="url(#digit)" stroke="#afcdb6" stroke-width="5"/><path d="M248 414h56" stroke="#112f29" stroke-width="17"/><path d="M251 414h50" stroke="#e0fe89" stroke-width="3"/><circle cx="276" cy="467" r="9" fill="#bedb9a"/></g>
+  <!-- Hardware highlights -->
+  <path d="M348 611L427 603" stroke="#cffe7e" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g stroke="#d3f978" stroke-width="2" fill="none" opacity=".82"><path d="M127 290L195 290L246 345"/><circle cx="246" cy="345" r="7" fill="#d3f978"/><path d="M547 610L629 610L664 577"/><circle cx="547" cy="610" r="7" fill="#d3f978"/></g>
+</svg>
