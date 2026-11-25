@@ -68,8 +68,7 @@ export default function App() {
           <div className="shell hero-layout">
             <div className="hero-content">
               <div className="eyebrow">
-                <span className="eyebrow-dash"></span> ETH ZURICH{" "}
-                <span className="eyebrow-separator">/</span> STUDENT ROBOTICS
+                Human–Robot Interface
               </div>
               <h1 id="hero-title">
                 A prosthetic hand
@@ -82,17 +81,12 @@ export default function App() {
                 designed to relay touch through vibration.
               </p>
               <div className="hero-actions">
-                <a className="button button-lime" href="#system">
-                  Explore our approach <span aria-hidden="true">↗</span>
+                <a className="button button-highlight" href="#system">
+                  Explore the technology <span aria-hidden="true">↗</span>
                 </a>
-                <a className="text-link light" href="#mission">
-                  Get to know the project <span aria-hidden="true">↓</span>
+                <a className="text-link light" href="#team">
+                  Meet the team <span aria-hidden="true">↓</span>
                 </a>
-              </div>
-              <div className="hero-footnote">
-                <span className="live-dot"></span> IN DEVELOPMENT{" "}
-                <span className="footnote-rule"></span> HUMAN–ROBOT INTERFACE
-                TEAM
               </div>
             </div>
             <figure className="hero-visual">
@@ -104,17 +98,6 @@ export default function App() {
               />
               <figcaption>Prosthetic hand concept rendering</figcaption>
             </figure>
-          </div>
-          <div className="hero-meta shell" aria-label="Project focus areas">
-            <div>
-              <span className="meta-icon">↗</span> WEARABLE SENSING
-            </div>
-            <div>
-              <span className="meta-icon">↗</span> MODULAR HAND DESIGN
-            </div>
-            <div>
-              <span className="meta-icon">↗</span> TACTILE FEEDBACK
-            </div>
           </div>
         </section>
 
@@ -128,7 +111,6 @@ export default function App() {
               <span className="section-label">
                 <i>01</i> / THE WHY
               </span>
-              <span className="micro-copy">MORE THAN A MACHINE</span>
             </div>
             <div className="mission-grid">
               <h2 className="display-heading" id="mission-title">
@@ -183,7 +165,6 @@ export default function App() {
               <span className="section-label">
                 <i>02</i> / THE SYSTEM
               </span>
-              <span className="micro-copy">FROM INTENT TO ACTION</span>
             </div>
             <div className="system-heading-row">
               <div>
@@ -276,7 +257,6 @@ export default function App() {
               <span className="section-label">
                 <i>03</i> / THE BUILD
               </span>
-              <span className="micro-copy">ENGINEERING IN PROGRESS</span>
             </div>
             <div className="prototype-heading">
               <h2 className="display-heading" id="prototype-title">
@@ -294,7 +274,6 @@ export default function App() {
                   role="img"
                   aria-label="Placeholder for a future photo or CAD render of the prosthetic hand"
                 >
-                  <span className="placeholder-tag">IMAGE / 01</span>
                   <div className="placeholder-graphic" aria-hidden="true">
                     <span className="placeholder-ring ring-a"></span>
                     <span className="placeholder-ring ring-b"></span>
@@ -326,7 +305,6 @@ export default function App() {
                   role="img"
                   aria-label="Placeholder for a future photo of the custom dry-electrode EMG band"
                 >
-                  <span className="placeholder-tag">IMAGE / 02</span>
                   <div className="emg-signal" aria-hidden="true">
                     <svg viewBox="0 0 540 220" preserveAspectRatio="none">
                       <path
@@ -452,7 +430,6 @@ export default function App() {
               <span className="section-label">
                 <i>05</i> / THE PEOPLE
               </span>
-              <span className="micro-copy">STUDENT-LED / ETH ZURICH</span>
             </div>
             <div className="team-grid">
               <div>
@@ -514,7 +491,7 @@ export default function App() {
                 prototype through components, engineering expertise, or funding.
               </p>
               <a
-                className="button button-lime"
+                className="button button-highlight"
                 href="https://www.ethrobotics.ch/"
               >
                 Contact ETH Robotics Club <span aria-hidden="true">↗</span>
