@@ -1,0 +1,137 @@
+import { useRef, useState } from "react";
+
+const teams = [
+  {
+    id: "feedback",
+    name: "Feedback",
+    lead: "Marcos Oriol Pagonabarraga",
+    program: "Neuroscience, University of Zurich",
+    title: "Feel contact and grip force",
+    description:
+      "The feedback team is developing fingertip force sensing, slip detection, and a forearm cuff that uses vibration to communicate contact and grip strength.",
+    work: [
+      "Fingertip force sensors",
+      "Grip and slip detection",
+      "Vibrotactile feedback",
+    ],
+  },
+  {
+    id: "controls",
+    name: "Controls",
+    lead: "Cyril Barthelet",
+    program: "MSc Robotics, Systems and Control, ETH Zurich",
+    title: "Turn muscle activity into motion",
+    description:
+      "The controls team filters and decodes surface EMG to estimate finger joint angles in real time. The model runs locally, with a webcam-based calibration workflow for new users.",
+    work: [
+      "Multichannel EMG processing",
+      "Intention decoding",
+      "Motor commands and calibration",
+    ],
+  },
+  {
+    id: "hardware",
+    name: "Hardware",
+    lead: "Yamane Alhaj Kaddour",
+    program: "MSc Mechanical Engineering, ETH Zurich",
+    title: "Build a hand that can be repaired",
+    description:
+      "The hardware team designs a modular 3D-printed hand, custom electronics, and a forearm EMG band. The next band design uses 64 dry electrodes in four rings to cover the forearm.",
+    work: [
+      "Replaceable 3D-printed finger modules",
+      "Tendon and linkage actuation",
+      "High-density dry-electrode EMG band",
+    ],
+  },
+] as const;
+
+export function TeamTabs() {
+  const [selected, setSelected] = useState(0);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  return (
+    <div className="team-work" id="subteams">
+      <h3>Explore the subteams</h3>
+      <div className="team-tabs" role="tablist" aria-label="HRI subteams">
+        {teams.map((team, index) => (
+          <button
+            key={team.id}
+            ref={(element) => {
+              tabs.current[index] = element;
+            }}
+            type="button"
+            role="tab"
+            id={`tab-${team.id}`}
+            aria-selected={selected === index}
+            aria-controls={`panel-${team.id}`}
+            tabIndex={selected === index ? 0 : -1}
+            onClick={() => setSelected(index)}
+            onKeyDown={(event) => {
+              const next = (
+                {
+                  ArrowRight: (index + 1) % teams.length,
+                  ArrowLeft: (index + teams.length - 1) % teams.length,
+                  Home: 0,
+                  End: teams.length - 1,
+                } as Record<string, number>
+              )[event.key];
+              if (next === undefined) return;
+              event.preventDefault();
+              setSelected(next);
+              tabs.current[next]?.focus();
+            }}
+          >
+            {team.name}
+          </button>
+        ))}
+      </div>
+      {teams.map((team, index) => (
+        <div
+          key={team.id}
+          className="team-panel"
+          role="tabpanel"
+          id={`panel-${team.id}`}
+          aria-labelledby={`tab-${team.id}`}
+          hidden={selected !== index}
+          tabIndex={0}
+        >
+          <div>
+            <h4>{team.title}</h4>
+            <p>{team.description}</p>
+          </div>
+          <ul>
+            {team.work.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function TeamLeads() {
+  return (
+    <section
+      className="team-leads"
+      id="team-leads"
+      aria-labelledby="team-leads-title"
+    >
+      <h3 id="team-leads-title">Meet the team leads</h3>
+      <div className="lead-grid">
+        {teams.map((team) => (
+          <article className="lead-card" key={team.id}>
+            <div className="lead-photo" aria-hidden="true">
+              <span>Portrait coming soon</span>
+            </div>
+            <div className="lead-copy">
+              <span>{team.name} lead</span>
+              <h4>{team.lead}</h4>
+              <p>{team.program}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}

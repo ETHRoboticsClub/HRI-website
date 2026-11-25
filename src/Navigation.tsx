@@ -44,6 +44,9 @@ export function Navigation() {
         <a href="#team" onClick={() => setOpen(false)}>
           Team
         </a>
+        <a href="#team-leads" onClick={() => setOpen(false)}>
+          Team leads
+        </a>
         <a className="nav-cta" href="#partner" onClick={() => setOpen(false)}>
           Partner with us <span aria-hidden="true">↗</span>
         </a>

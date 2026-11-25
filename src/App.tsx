@@ -1,3 +1,4 @@
+import { TeamLeads, TeamTabs } from "./Teams";
 import { useEffect } from "react";
 import { Navigation } from "./Navigation";
 
@@ -71,14 +72,14 @@ export default function App() {
                 <span className="eyebrow-separator">/</span> STUDENT ROBOTICS
               </div>
               <h1 id="hero-title">
-                A helping hand.
+                A prosthetic hand
                 <br />
-                <em>Within reach.</em>
+                <em>within reach.</em>
               </h1>
               <p className="hero-lede">
-                We're building an affordable prosthetic arm that turns muscle
-                signals into movement, with accessibility at the heart of the
-                design.
+                We’re building an affordable myoelectric hand for people with
+                below-elbow limb loss. It uses muscle signals to move and is
+                designed to relay touch through vibration.
               </p>
               <div className="hero-actions">
                 <a className="button button-lime" href="#system">
@@ -94,51 +95,25 @@ export default function App() {
                 TEAM
               </div>
             </div>
-            <div
-              className="hero-visual"
-              aria-label="Illustrative rendering of a robotic hand with sensing and actuation annotations"
-            >
-              <div className="visual-grain" aria-hidden="true"></div>
-              <div className="visual-topline">
-                <span>HRI / SYSTEM CONCEPT</span>
-                <span>FIG. 001</span>
-              </div>
-              <div className="orbit orbit-one" aria-hidden="true"></div>
-              <div className="orbit orbit-two" aria-hidden="true"></div>
+            <figure className="hero-visual">
               <img
                 className="hand-illustration"
-                src="/assets/hand-concept.svg"
-                alt="Stylized technical illustration of a robotic hand and forearm; conceptual artwork, not a photograph of the prototype"
+                src="/assets/prosthetic-hand-concept.webp"
+                alt="Concept rendering of an articulated prosthetic hand with a forearm cuff"
+                fetchPriority="high"
               />
-              <div className="signal-label signal-label-a">
-                <span className="signal-marker"></span>
-                <span>
-                  <strong>01 / SENSING</strong>
-                  <small>Dry-electrode EMG</small>
-                </span>
-              </div>
-              <div className="signal-label signal-label-b">
-                <span className="signal-marker"></span>
-                <span>
-                  <strong>02 / MOTION</strong>
-                  <small>Tendon actuation</small>
-                </span>
-              </div>
-              <div className="visual-bottomline">
-                <span>HUMAN INPUT → ROBOTIC RESPONSE</span>
-                <span className="blink-square" aria-hidden="true"></span>
-              </div>
-            </div>
+              <figcaption>Prosthetic hand concept rendering</figcaption>
+            </figure>
           </div>
           <div className="hero-meta shell" aria-label="Project focus areas">
             <div>
               <span className="meta-icon">↗</span> WEARABLE SENSING
             </div>
             <div>
-              <span className="meta-icon">↗</span> TENDON-DRIVEN MECHANICS
+              <span className="meta-icon">↗</span> MODULAR HAND DESIGN
             </div>
             <div>
-              <span className="meta-icon">↗</span> ACCESSIBLE DESIGN
+              <span className="meta-icon">↗</span> TACTILE FEEDBACK
             </div>
           </div>
         </section>
@@ -213,15 +188,15 @@ export default function App() {
             <div className="system-heading-row">
               <div>
                 <h2 className="display-heading" id="system-title">
-                  Signals in.
+                  From muscle signals
                   <br />
-                  <em>Motion out.</em>
+                  <em>to touch.</em>
                 </h2>
               </div>
               <p>
-                We are developing the sensing, control, and mechanical
-                components together, so that the full system can be designed
-                around usability and cost.
+                The hand is designed to close the loop between user intent and
+                touch. A forearm band reads muscle activity, the hand moves, and
+                fingertip sensors relay contact through vibration.
               </p>
             </div>
             <div
@@ -270,23 +245,23 @@ export default function App() {
                 </p>
               </article>
               <article className="process-step">
-                <span className="step-number">04 / REFINE</span>
+                <span className="step-number">04 / FEEL</span>
                 <span className="step-icon" aria-hidden="true">
                   <svg viewBox="0 0 72 60">
                     <path d="M12 44l14-14 10 7 23-24M48 13h11v11" />
                     <path d="M10 13v36h51" />
                   </svg>
                 </span>
-                <h3>Test and iterate</h3>
+                <h3>Relay touch</h3>
                 <p>
-                  Evaluate mechanical performance, reliability, and overall
-                  system behavior.
+                  Fingertip force sensors drive small vibration motors in a
+                  forearm cuff.
                 </p>
               </article>
             </div>
             <p className="system-note">
-              <span>NOTE</span> This diagram shows our planned system
-              architecture, not a finished or clinically validated device.
+              <span>NOTE</span> This is the planned integrated system. The
+              prototype is in development.
             </p>
           </div>
         </section>
@@ -448,8 +423,8 @@ export default function App() {
                 </div>
                 <h3>First functional prototype</h3>
                 <p>
-                  Our goal is an initial integrated working prototype by late
-                  December 2026.
+                  The first demonstrator uses a commercial eight-channel EMG
+                  armband as a baseline for hand control.
                 </p>
               </div>
               <div className="timeline-item">
@@ -457,10 +432,10 @@ export default function App() {
                 <div className="timeline-meta">
                   FURTHER DEVELOPMENT <span>04</span>
                 </div>
-                <h3>Evaluate and improve</h3>
+                <h3>Integrate the second prototype</h3>
                 <p>
-                  Use prototype testing to prioritize reliability, usability,
-                  and cost improvements.
+                  The next version is planned to integrate an in-house EMG band,
+                  a custom sleeve, and fingertip feedback.
                 </p>
               </div>
             </div>
@@ -487,9 +462,9 @@ export default function App() {
                   <em>Real-world goals.</em>
                 </h2>
                 <p>
-                  We're a student team within ETH Robotics Club, bringing
-                  hardware, electronics, and control together to explore the
-                  possibilities of accessible prosthetics.
+                  Founded in September 2026, we are 17 students from ETH Zurich
+                  and the University of Zurich working across hardware,
+                  controls, and sensory feedback.
                 </p>
                 <a
                   className="text-link dark"
@@ -514,6 +489,8 @@ export default function App() {
                 </span>
               </div>
             </div>
+            <TeamTabs />
+            <TeamLeads />
           </div>
         </section>
 
