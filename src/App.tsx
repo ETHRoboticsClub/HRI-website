@@ -67,9 +67,7 @@ export default function App() {
         <section className="hero" aria-labelledby="hero-title">
           <div className="shell hero-layout">
             <div className="hero-content">
-              <div className="eyebrow">
-                Human–Robot Interface
-              </div>
+              <div className="eyebrow">Human–Robot Interface</div>
               <h1 id="hero-title">
                 A prosthetic hand
                 <br />
@@ -269,21 +267,14 @@ export default function App() {
             </div>
             <div className="project-cards">
               <article className="project-card">
-                <div
-                  className="image-placeholder placeholder-mechanical"
-                  role="img"
-                  aria-label="Placeholder for a future photo or CAD render of the prosthetic hand"
-                >
-                  <div className="placeholder-graphic" aria-hidden="true">
-                    <span className="placeholder-ring ring-a"></span>
-                    <span className="placeholder-ring ring-b"></span>
-                    <span className="placeholder-lines"></span>
-                  </div>
-                  <div className="placeholder-caption">
-                    <span>PROSTHETIC HAND</span>
-                    <span>PHOTO / CAD COMING SOON ↗</span>
-                  </div>
-                </div>
+                <figure className="project-figure">
+                  <img
+                    src="/assets/finger-prototype.webp"
+                    alt="Black finger prototype with articulated joints lying on a workbench"
+                    loading="lazy"
+                  />
+                  <figcaption>3D-printed finger prototype</figcaption>
+                </figure>
                 <div className="project-card-body">
                   <div className="card-eyebrow">MECHANICAL / ACTUATION</div>
                   <h3>Engineering the hand</h3>
@@ -300,28 +291,16 @@ export default function App() {
                 </div>
               </article>
               <article className="project-card">
-                <div
-                  className="image-placeholder placeholder-emg"
-                  role="img"
-                  aria-label="Placeholder for a future photo of the custom dry-electrode EMG band"
-                >
-                  <div className="emg-signal" aria-hidden="true">
-                    <svg viewBox="0 0 540 220" preserveAspectRatio="none">
-                      <path
-                        className="emg-grid"
-                        d="M0 55H540M0 110H540M0 165H540M54 0V220M108 0V220M162 0V220M216 0V220M270 0V220M324 0V220M378 0V220M432 0V220M486 0V220"
-                      />
-                      <path
-                        className="emg-path"
-                        d="M0 113 L55 113 76 110 83 98 91 131 104 73 118 154 131 112 169 112 189 101 197 133 211 42 229 176 242 114 267 114 289 105 301 129 313 66 330 151 342 113 397 113 418 100 427 130 439 57 456 170 470 113 540 113"
-                      />
-                    </svg>
-                  </div>
-                  <div className="placeholder-caption">
-                    <span>EMG SENSING BAND</span>
-                    <span>PHOTO / DESIGN COMING SOON ↗</span>
-                  </div>
-                </div>
+                <figure className="project-figure">
+                  <img
+                    src="/assets/electrode-array.webp"
+                    alt="Design overview showing the dry-electrode array and its acquisition board"
+                    loading="lazy"
+                  />
+                  <figcaption>
+                    EMG electrode array and acquisition board
+                  </figcaption>
+                </figure>
                 <div className="project-card-body">
                   <div className="card-eyebrow">ELECTRONICS / CONTROL</div>
                   <h3>Understanding intent</h3>

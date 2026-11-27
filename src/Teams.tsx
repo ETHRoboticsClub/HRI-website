@@ -1,9 +1,25 @@
 import { useRef, useState } from "react";
 
-const teams = [
+type Lead = { name: string; program: string; portrait?: string };
+type Subteam = {
+  id: string;
+  name: string;
+  leads: Lead[];
+  title: string;
+  description: string;
+  work: string[];
+  visual: { file: string; alt: string; caption: string };
+};
+
+const teams: Subteam[] = [
   {
     id: "feedback",
     name: "Feedback",
+    visual: {
+      file: "/assets/feedback-armband.webp",
+      alt: "CAD rendering of segmented feedback armband laid out flat",
+      caption: "Feedback armband CAD",
+    },
     leads: [
       {
         name: "Marcos Oriol Pagonabarraga",
@@ -22,9 +38,15 @@ const teams = [
   {
     id: "controls",
     name: "Controls",
+    visual: {
+      file: "/assets/controls-model.webp",
+      alt: "Digital hand model alongside plots of recorded signals",
+      caption: "Controls model and signal traces",
+    },
     leads: [
       {
         name: "Cyril Barthelet",
+        portrait: "/assets/lead-cyril.webp",
         program: "MSc Robotics, Systems and Control, ETH Zurich",
       },
     ],
@@ -40,12 +62,22 @@ const teams = [
   {
     id: "hardware",
     name: "Hardware",
+    visual: {
+      file: "/assets/wrist-prototype.webp",
+      alt: "CAD view of the passive rotation wrist assembly",
+      caption: "Passive wrist rotation prototype",
+    },
     leads: [
       {
         name: "Yamane Alhaj Kaddour",
+        portrait: "/assets/lead-yamane.webp",
         program: "MSc Mechanical Engineering, ETH Zurich",
       },
-      { name: "Sophie Suh", program: "MSc Electrical Engineering, ETH Zurich" },
+      {
+        name: "Sophie Suh",
+        program: "MSc Electrical Engineering, ETH Zurich",
+        portrait: "/assets/lead-sophie.webp",
+      },
     ],
     title: "Build a hand that can be repaired",
     description:
@@ -56,7 +88,7 @@ const teams = [
       "High-density dry-electrode EMG band",
     ],
   },
-] as const;
+];
 
 export function TeamTabs() {
   const [selected, setSelected] = useState(0);
@@ -111,12 +143,20 @@ export function TeamTabs() {
           <div>
             <h4>{team.title}</h4>
             <p>{team.description}</p>
+            <ul>
+              {team.work.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
           </div>
-          <ul>
-            {team.work.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
+          <figure className="project-figure">
+            <img
+              src={team.visual.file}
+              alt={team.visual.alt}
+              loading="lazy"
+            />
+            <figcaption>{team.visual.caption}</figcaption>
+          </figure>
         </div>
       ))}
     </div>
@@ -136,7 +176,15 @@ export function TeamLeads() {
           team.leads.map((lead) => (
             <article className="lead-card" key={lead.name}>
               <div className="lead-photo" aria-hidden="true">
-                <span>Portrait coming soon</span>
+                {lead.portrait ? (
+                  <img
+                    src={lead.portrait}
+                    alt=""
+                    loading="lazy"
+                  />
+                ) : (
+                  <span>Portrait coming soon</span>
+                )}
               </div>
               <div className="lead-copy">
                 <span>{team.name} lead</span>

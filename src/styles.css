@@ -295,3 +295,23 @@ html { scroll-padding-top: 80px; }
 .nav-cta span, .hero-actions span, .partner-copy .button span {
   font-family: Arial, sans-serif;
 }
+
+.project-figure {
+  min-width: 0;
+  margin: 0;
+}
+.project-figure img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+  background: #e7e7e7;
+  border-radius: 8px;
+}
+.project-figure figcaption {
+  margin-top: 9px;
+  font-size: .85rem;
+  color: var(--muted);
+}
+.team-panel ul { margin-top: 16px; }
+.lead-photo { aspect-ratio: 4 / 3; overflow: hidden; }
+.lead-photo img { width: 100%; height: 100%; object-fit: cover; }
