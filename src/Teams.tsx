@@ -4,8 +4,12 @@ const teams = [
   {
     id: "feedback",
     name: "Feedback",
-    lead: "Marcos Oriol Pagonabarraga",
-    program: "Neuroscience, University of Zurich",
+    leads: [
+      {
+        name: "Marcos Oriol Pagonabarraga",
+        program: "Neuroscience, University of Zurich",
+      },
+    ],
     title: "Feel contact and grip force",
     description:
       "The feedback team is developing fingertip force sensing, slip detection, and a forearm cuff that uses vibration to communicate contact and grip strength.",
@@ -18,8 +22,12 @@ const teams = [
   {
     id: "controls",
     name: "Controls",
-    lead: "Cyril Barthelet",
-    program: "MSc Robotics, Systems and Control, ETH Zurich",
+    leads: [
+      {
+        name: "Cyril Barthelet",
+        program: "MSc Robotics, Systems and Control, ETH Zurich",
+      },
+    ],
     title: "Turn muscle activity into motion",
     description:
       "The controls team filters and decodes surface EMG to estimate finger joint angles in real time. The model runs locally, with a webcam-based calibration workflow for new users.",
@@ -32,8 +40,13 @@ const teams = [
   {
     id: "hardware",
     name: "Hardware",
-    lead: "Yamane Alhaj Kaddour",
-    program: "MSc Mechanical Engineering, ETH Zurich",
+    leads: [
+      {
+        name: "Yamane Alhaj Kaddour",
+        program: "MSc Mechanical Engineering, ETH Zurich",
+      },
+      { name: "Sophie Suh", program: "MSc Electrical Engineering, ETH Zurich" },
+    ],
     title: "Build a hand that can be repaired",
     description:
       "The hardware team designs a modular 3D-printed hand, custom electronics, and a forearm EMG band. The next band design uses 64 dry electrodes in four rings to cover the forearm.",
@@ -119,18 +132,20 @@ export function TeamLeads() {
     >
       <h3 id="team-leads-title">Meet the team leads</h3>
       <div className="lead-grid">
-        {teams.map((team) => (
-          <article className="lead-card" key={team.id}>
-            <div className="lead-photo" aria-hidden="true">
-              <span>Portrait coming soon</span>
-            </div>
-            <div className="lead-copy">
-              <span>{team.name} lead</span>
-              <h4>{team.lead}</h4>
-              <p>{team.program}</p>
-            </div>
-          </article>
-        ))}
+        {teams.flatMap((team) =>
+          team.leads.map((lead) => (
+            <article className="lead-card" key={lead.name}>
+              <div className="lead-photo" aria-hidden="true">
+                <span>Portrait coming soon</span>
+              </div>
+              <div className="lead-copy">
+                <span>{team.name} lead</span>
+                <h4>{lead.name}</h4>
+                <p>{lead.program}</p>
+              </div>
+            </article>
+          )),
+        )}
       </div>
     </section>
   );
