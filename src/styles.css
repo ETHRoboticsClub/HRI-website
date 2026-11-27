@@ -330,7 +330,21 @@ html { scroll-padding-top: 80px; }
 .roster-group { border-top: 1px solid var(--border); padding-top: 14px; }
 .roster-group h4 { font-size: 1rem; margin: 0 0 10px; }
 .roster-group ul { list-style: none; margin: 0; padding: 0; }
-.roster-group li { color: var(--muted); line-height: 1.4; padding: 4px 0; }
+.roster-group li {
+  color: var(--ink);
+  font-size: clamp(1.0625rem, 1.25vw, 1.25rem);
+  line-height: 1.4;
+  padding: 5px 0;
+  overflow-wrap: anywhere;
+}
+.roster-group .roster-lead { font-weight: 650; }
+.roster-role {
+  display: inline-block;
+  margin-inline-start: .5em;
+  color: var(--muted);
+  font-size: .75rem;
+  font-weight: 600;
+}
 
 @media (min-width: 1150px) {
   .lead-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }

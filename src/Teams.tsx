@@ -54,7 +54,11 @@ const teams: Subteam[] = [
     name: "EMG",
     members: ["Isabella Müller-Vogt", "Julia Todorov", "Michael Truong"],
     leads: [
-      { name: "Rico Neu", program: "BSc Electrical Engineering, ETH Zurich" },
+      {
+        name: "Rico Neu",
+        program: "BSc Electrical Engineering, ETH Zurich",
+        portrait: "/assets/lead-rico.webp",
+      },
     ],
     visual: {
       file: "/assets/electrode-array.webp",
@@ -233,6 +237,12 @@ export function TeamRoster() {
           <div className="roster-group" key={team.id}>
             <h4>{team.name}</h4>
             <ul>
+              {team.leads.map(({ name }) => (
+                <li className="roster-lead" key={name}>
+                  <span>{name}</span>
+                  <span className="roster-role">Lead</span>
+                </li>
+              ))}
               {team.members.map((name) => (
                 <li key={name}>{name}</li>
               ))}
