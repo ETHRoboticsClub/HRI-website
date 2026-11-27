@@ -315,3 +315,26 @@ html { scroll-padding-top: 80px; }
 .team-panel ul { margin-top: 16px; }
 .lead-photo { aspect-ratio: 4 / 3; overflow: hidden; }
 .lead-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+.team-roster { margin-top: clamp(48px, 7vw, 92px); }
+.team-roster h3 {
+  font-size: clamp(32px, 4vw, 58px);
+  letter-spacing: -.045em;
+  margin: 0 0 24px;
+}
+.roster-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+.roster-group { border-top: 1px solid var(--border); padding-top: 14px; }
+.roster-group h4 { font-size: 1rem; margin: 0 0 10px; }
+.roster-group ul { list-style: none; margin: 0; padding: 0; }
+.roster-group li { color: var(--muted); line-height: 1.4; padding: 4px 0; }
+
+@media (min-width: 1150px) {
+  .lead-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .roster-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

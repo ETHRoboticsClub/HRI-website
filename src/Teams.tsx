@@ -5,6 +5,7 @@ type Subteam = {
   id: string;
   name: string;
   leads: Lead[];
+  members: string[];
   title: string;
   description: string;
   work: string[];
@@ -15,10 +16,17 @@ const teams: Subteam[] = [
   {
     id: "hardware",
     name: "Hardware",
+    members: [
+      "Ali El Malti",
+      "Clarence Provenaz",
+      "Nicolas Blondon",
+      "Radostin Zhelezchev",
+      "Yann Royer",
+    ],
     visual: {
-      file: "/assets/wrist-prototype.webp",
-      alt: "CAD view of the passive rotation wrist assembly",
-      caption: "Passive wrist rotation prototype",
+      file: "/assets/finger-cad.webp",
+      alt: "CAD rendering of the articulated prosthetic finger",
+      caption: "Articulated finger CAD",
     },
     leads: [
       {
@@ -44,7 +52,10 @@ const teams: Subteam[] = [
   {
     id: "emg",
     name: "EMG",
-    leads: [],
+    members: ["Isabella Müller-Vogt", "Julia Todorov", "Michael Truong"],
+    leads: [
+      { name: "Rico Neu", program: "BSc Electrical Engineering, ETH Zurich" },
+    ],
     visual: {
       file: "/assets/electrode-array.webp",
       alt: "Design overview of the dry-electrode array and acquisition board",
@@ -62,6 +73,7 @@ const teams: Subteam[] = [
   {
     id: "feedback",
     name: "Feedback",
+    members: ["Julia Todorov", "Kristiyan Gyorev", "Olga Mavromati"],
     visual: {
       file: "/assets/feedback-armband.webp",
       alt: "CAD rendering of segmented feedback armband laid out flat",
@@ -82,6 +94,12 @@ const teams: Subteam[] = [
   {
     id: "controls",
     name: "Controls",
+    members: [
+      "Diana Vins",
+      "Isabella Müller-Vogt",
+      "Megh Mhatre",
+      "Oliver Pettersson",
+    ],
     visual: {
       file: "/assets/controls-model.webp",
       alt: "Digital hand model alongside plots of recorded signals",
@@ -201,6 +219,26 @@ export function TeamLeads() {
             </article>
           )),
         )}
+      </div>
+    </section>
+  );
+}
+
+export function TeamRoster() {
+  return (
+    <section className="team-roster" aria-labelledby="team-roster-title">
+      <h3 id="team-roster-title">Team members</h3>
+      <div className="roster-grid">
+        {teams.map((team) => (
+          <div className="roster-group" key={team.id}>
+            <h4>{team.name}</h4>
+            <ul>
+              {team.members.map((name) => (
+                <li key={name}>{name}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </section>
   );

@@ -1,4 +1,4 @@
-import { TeamLeads, TeamTabs } from "./Teams";
+import { TeamLeads, TeamRoster, TeamTabs } from "./Teams";
 import { useEffect } from "react";
 import { Navigation } from "./Navigation";
 
@@ -269,11 +269,11 @@ export default function App() {
               <article className="project-card">
                 <figure className="project-figure">
                   <img
-                    src="/assets/finger-prototype.webp"
-                    alt="Black finger prototype with articulated joints lying on a workbench"
+                    src="/assets/finger-cad.webp"
+                    alt="CAD rendering of the articulated prosthetic finger"
                     loading="lazy"
                   />
-                  <figcaption>3D-printed finger prototype</figcaption>
+                  <figcaption>Articulated finger CAD</figcaption>
                 </figure>
                 <div className="project-card-body">
                   <div className="card-eyebrow">MECHANICAL / ACTUATION</div>
@@ -418,7 +418,7 @@ export default function App() {
                   <em>Real-world goals.</em>
                 </h2>
                 <p>
-                  Founded in September 2026, we are 17 students from ETH Zurich
+                  Founded in September 2026, we are 18 students from ETH Zurich
                   and the University of Zurich working across hardware,
                   controls, and sensory feedback.
                 </p>
@@ -447,6 +447,7 @@ export default function App() {
             </div>
             <TeamTabs />
             <TeamLeads />
+            <TeamRoster />
           </div>
         </section>
 
