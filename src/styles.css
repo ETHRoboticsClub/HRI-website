@@ -328,7 +328,14 @@ html { scroll-padding-top: 80px; }
   gap: 24px;
 }
 .roster-group { border-top: 1px solid var(--border); padding-top: 14px; }
-.roster-group h4 { font-size: 1rem; margin: 0 0 10px; }
+.roster-group h4 {
+  font-size: clamp(1.375rem, 2.2vw, 2rem);
+  line-height: 1.15;
+  margin: 0 0 14px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
 .roster-group ul { list-style: none; margin: 0; padding: 0; }
 .roster-group li {
   color: var(--ink);

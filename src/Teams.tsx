@@ -101,6 +101,7 @@ const teams: Subteam[] = [
     members: [
       "Diana Vins",
       "Isabella Müller-Vogt",
+      "Marcos Oriol Pagonabarraga",
       "Megh Mhatre",
       "Oliver Pettersson",
     ],
