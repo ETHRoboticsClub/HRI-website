@@ -13,6 +13,53 @@ type Subteam = {
 
 const teams: Subteam[] = [
   {
+    id: "hardware",
+    name: "Hardware",
+    visual: {
+      file: "/assets/wrist-prototype.webp",
+      alt: "CAD view of the passive rotation wrist assembly",
+      caption: "Passive wrist rotation prototype",
+    },
+    leads: [
+      {
+        name: "Yamane Alhaj Kaddour",
+        portrait: "/assets/lead-yamane.webp",
+        program: "MSc Mechanical Engineering, ETH Zurich",
+      },
+      {
+        name: "Sophie Suh",
+        program: "MSc Electrical Engineering, ETH Zurich",
+        portrait: "/assets/lead-sophie.webp",
+      },
+    ],
+    title: "Build a hand that can be repaired",
+    description:
+      "The hardware team designs a modular 3D-printed hand with replaceable finger assemblies and a passive wrist that can be repositioned by hand.",
+    work: [
+      "Replaceable 3D-printed finger modules",
+      "Tendon and linkage actuation",
+      "Passive wrist rotation",
+    ],
+  },
+  {
+    id: "emg",
+    name: "EMG",
+    leads: [],
+    visual: {
+      file: "/assets/electrode-array.webp",
+      alt: "Design overview of the dry-electrode array and acquisition board",
+      caption: "EMG electrode array and acquisition board",
+    },
+    title: "Record muscle activity at the forearm",
+    description:
+      "We're developing a high-density surface electromyography (EMG) band. Its planned array uses 64 dry electrodes in four rings around the forearm to capture muscle activity for the controls team.",
+    work: [
+      "Dry-electrode array",
+      "Multichannel signal acquisition",
+      "Wearable forearm band",
+    ],
+  },
+  {
     id: "feedback",
     name: "Feedback",
     visual: {
@@ -23,17 +70,14 @@ const teams: Subteam[] = [
     leads: [
       {
         name: "Marcos Oriol Pagonabarraga",
+        portrait: "/assets/lead-marcos.webp",
         program: "Neuroscience, University of Zurich",
       },
     ],
-    title: "Feel contact and grip force",
+    title: "Communicate through touch",
     description:
-      "The feedback team is developing fingertip force sensing, slip detection, and a forearm cuff that uses vibration to communicate contact and grip strength.",
-    work: [
-      "Fingertip force sensors",
-      "Grip and slip detection",
-      "Vibrotactile feedback",
-    ],
+      "The feedback team is prototyping a forearm band that explores how vibration, pressure, and skin stretch can relay information through touch.",
+    work: ["Vibration", "Pressure", "Skin stretch"],
   },
   {
     id: "controls",
@@ -57,35 +101,6 @@ const teams: Subteam[] = [
       "Multichannel EMG processing",
       "Intention decoding",
       "Motor commands and calibration",
-    ],
-  },
-  {
-    id: "hardware",
-    name: "Hardware",
-    visual: {
-      file: "/assets/wrist-prototype.webp",
-      alt: "CAD view of the passive rotation wrist assembly",
-      caption: "Passive wrist rotation prototype",
-    },
-    leads: [
-      {
-        name: "Yamane Alhaj Kaddour",
-        portrait: "/assets/lead-yamane.webp",
-        program: "MSc Mechanical Engineering, ETH Zurich",
-      },
-      {
-        name: "Sophie Suh",
-        program: "MSc Electrical Engineering, ETH Zurich",
-        portrait: "/assets/lead-sophie.webp",
-      },
-    ],
-    title: "Build a hand that can be repaired",
-    description:
-      "The hardware team designs a modular 3D-printed hand, custom electronics, and a forearm EMG band. The next band design uses 64 dry electrodes in four rings to cover the forearm.",
-    work: [
-      "Replaceable 3D-printed finger modules",
-      "Tendon and linkage actuation",
-      "High-density dry-electrode EMG band",
     ],
   },
 ];
@@ -150,11 +165,7 @@ export function TeamTabs() {
             </ul>
           </div>
           <figure className="project-figure">
-            <img
-              src={team.visual.file}
-              alt={team.visual.alt}
-              loading="lazy"
-            />
+            <img src={team.visual.file} alt={team.visual.alt} loading="lazy" />
             <figcaption>{team.visual.caption}</figcaption>
           </figure>
         </div>
@@ -177,11 +188,7 @@ export function TeamLeads() {
             <article className="lead-card" key={lead.name}>
               <div className="lead-photo" aria-hidden="true">
                 {lead.portrait ? (
-                  <img
-                    src={lead.portrait}
-                    alt=""
-                    loading="lazy"
-                  />
+                  <img src={lead.portrait} alt="" loading="lazy" />
                 ) : (
                   <span>Portrait coming soon</span>
                 )}

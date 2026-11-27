@@ -175,7 +175,7 @@ export default function App() {
               <p>
                 The hand is designed to close the loop between user intent and
                 touch. A forearm band reads muscle activity, the hand moves, and
-                fingertip sensors relay contact through vibration.
+                a forearm band provides tactile feedback.
               </p>
             </div>
             <div
@@ -233,8 +233,8 @@ export default function App() {
                 </span>
                 <h3>Relay touch</h3>
                 <p>
-                  Fingertip force sensors drive small vibration motors in a
-                  forearm cuff.
+                  A forearm band explores vibration, pressure, and skin stretch
+                  as ways to communicate through touch.
                 </p>
               </article>
             </div>
@@ -392,7 +392,7 @@ export default function App() {
                 <h3>Integrate the second prototype</h3>
                 <p>
                   The next version is planned to integrate an in-house EMG band,
-                  a custom sleeve, and fingertip feedback.
+                  a custom sleeve, and a tactile feedback band.
                 </p>
               </div>
             </div>
