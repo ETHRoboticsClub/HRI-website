@@ -12,6 +12,12 @@ type Subteam = {
   visual: { file: string; alt: string; caption: string };
 };
 
+const marcos: Lead = {
+  name: "Marcos Oriol Pagonabarraga",
+  portrait: "/assets/lead-marcos.webp",
+  program: "Neuroscience, University of Zurich",
+};
+
 const teams: Subteam[] = [
   {
     id: "hardware",
@@ -83,13 +89,7 @@ const teams: Subteam[] = [
       alt: "CAD rendering of segmented feedback armband laid out flat",
       caption: "Feedback armband CAD",
     },
-    leads: [
-      {
-        name: "Marcos Oriol Pagonabarraga",
-        portrait: "/assets/lead-marcos.webp",
-        program: "Neuroscience, University of Zurich",
-      },
-    ],
+    leads: [marcos],
     title: "Communicate through touch",
     description:
       "The feedback team is prototyping a forearm band that explores how vibration, pressure, and skin stretch can relay information through touch.",
@@ -101,7 +101,6 @@ const teams: Subteam[] = [
     members: [
       "Diana Vins",
       "Isabella Müller-Vogt",
-      "Marcos Oriol Pagonabarraga",
       "Megh Mhatre",
       "Oliver Pettersson",
     ],
@@ -116,6 +115,7 @@ const teams: Subteam[] = [
         portrait: "/assets/lead-cyril.webp",
         program: "MSc Robotics, Systems and Control, ETH Zurich",
       },
+      marcos,
     ],
     title: "Turn muscle activity into motion",
     description:
@@ -198,6 +198,18 @@ export function TeamTabs() {
 }
 
 export function TeamLeads() {
+  const leads = new Map<string, { lead: Lead; roles: string[] }>();
+  for (const team of teams) {
+    for (const lead of team.leads) {
+      const entry = leads.get(lead.name);
+      if (entry) {
+        entry.roles.push(team.name);
+      } else {
+        leads.set(lead.name, { lead, roles: [team.name] });
+      }
+    }
+  }
+
   return (
     <section
       className="team-leads"
@@ -206,24 +218,22 @@ export function TeamLeads() {
     >
       <h3 id="team-leads-title">Meet the team leads</h3>
       <div className="lead-grid">
-        {teams.flatMap((team) =>
-          team.leads.map((lead) => (
-            <article className="lead-card" key={lead.name}>
-              <div className="lead-photo" aria-hidden="true">
-                {lead.portrait ? (
-                  <img src={lead.portrait} alt="" loading="lazy" />
-                ) : (
-                  <span>Portrait coming soon</span>
-                )}
-              </div>
-              <div className="lead-copy">
-                <span>{team.name} lead</span>
-                <h4>{lead.name}</h4>
-                <p>{lead.program}</p>
-              </div>
-            </article>
-          )),
-        )}
+        {Array.from(leads.values(), ({ lead, roles }) => (
+          <article className="lead-card" key={lead.name}>
+            <div className="lead-photo" aria-hidden="true">
+              {lead.portrait ? (
+                <img src={lead.portrait} alt="" loading="lazy" />
+              ) : (
+                <span>Portrait coming soon</span>
+              )}
+            </div>
+            <div className="lead-copy">
+              <span>{roles.join(" & ")} lead</span>
+              <h4>{lead.name}</h4>
+              <p>{lead.program}</p>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );
