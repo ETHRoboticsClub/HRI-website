@@ -1,0 +1,21 @@
+/* Tailwind entry point: theme tokens shared with ethrobotics.ch. All other styling lives in the markup. */
+@import "tailwindcss";
+/* React Flow's structural styles (positioning only), used by the loop diagram. */
+@import "@xyflow/react/dist/base.css" layer(base);
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/satoshi-variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Satoshi", ui-sans-serif, system-ui, sans-serif;
+  --color-canvas: #ebebeb;
+  --color-panel: #dedede;
+  --color-ink: #212121;
+  --color-muted: #5c5c5c;
+  --color-line: #c8c8c8;
+  --radius-card: 20px;
+}
