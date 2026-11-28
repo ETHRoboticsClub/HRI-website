@@ -4,15 +4,16 @@ export const site = {
   name: "Human–Robot Interface",
   club: "ETH Robotics Club",
   clubUrl: "https://www.ethrobotics.ch/",
+  contactUrl: "https://www.ethrobotics.ch/#contact",
   status: "Prototype in development · Nov 2026",
 };
 
 export const navLinks = [
-  { id: "system", label: "System" },
+  { id: "technology", label: "Technology" },
   { id: "subteams", label: "Subteams" },
   { id: "roadmap", label: "Roadmap" },
   { id: "team", label: "Team" },
-  { id: "support", label: "Support" },
+  { id: "partner", label: "Partner" },
 ] as const;
 
 /** One block in the closed-loop diagram. The specs describe the in-house hardware. */
@@ -211,6 +212,11 @@ export const subteams: Subteam[] = [
         src: "/assets/controls-model.webp",
         alt: "Digital hand model next to plots of EMG channels and decoded finger angles",
         caption: "Hand model with live EMG and decoded angles",
+      },
+      {
+        src: "/assets/controls-mov2semg.webp",
+        alt: "Animation of a simulated forearm with muscles and electrodes, generating eight channels of sEMG from a hand movement",
+        caption: "Hand movement to sEMG data generation tool",
       },
     ],
     leads: [

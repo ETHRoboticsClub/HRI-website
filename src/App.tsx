@@ -4,10 +4,10 @@ import { Footer } from "@/sections/footer";
 import { Header } from "@/sections/header";
 import { Hero } from "@/sections/hero";
 import { Roadmap } from "@/sections/roadmap";
-import { Subteams } from "@/sections/subteams";
-import { Support } from "@/sections/support";
-import { System } from "@/sections/system";
 import { Team } from "@/sections/team";
+import { Subteams } from "@/sections/subteams";
+import { Partner } from "@/sections/partner";
+import { Technology } from "@/sections/technology";
 
 export default function App() {
   return (
@@ -22,11 +22,11 @@ export default function App() {
       <Header />
       <main id="main">
         <Hero />
-        <System />
+        <Technology />
         <Subteams />
         <Roadmap />
         <Team />
-        <Support />
+        <Partner />
       </main>
       <Footer />
     </MotionConfig>

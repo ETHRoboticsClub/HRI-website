@@ -11,6 +11,8 @@ export const buttonVariants = cva(
         // For the light canvas.
         dark: "border-ink text-ink hover:bg-ink hover:text-white focus-visible:outline-ink",
         solid: "border-ink bg-ink text-white hover:bg-transparent hover:text-ink focus-visible:outline-ink",
+        // Primary action on dark surfaces.
+        white: "border-white bg-white text-ink hover:bg-transparent hover:text-white focus-visible:outline-white",
       },
       size: {
         default: "h-9 px-4",

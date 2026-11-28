@@ -5,10 +5,10 @@ import { BlurFade } from "@/components/ui/blur-fade";
 // React Flow is only needed here, so it loads with this section, not the first paint.
 const LoopDiagram = lazy(() => import("@/components/loop-diagram"));
 
-export function System() {
+export function Technology() {
   return (
-    <Section id="system">
-      <SectionHeading id="system" number="01" label="How it works" title="From Muscle Signal to Touch">
+    <Section id="technology">
+      <SectionHeading id="technology" number="01" label="Technology" title="From Muscle Signal to Touch">
         A closed loop: the forearm band reads intent, the hand acts on it, and
         the feedback band reports contact back to the skin.
       </SectionHeading>

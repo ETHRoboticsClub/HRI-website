@@ -36,7 +36,8 @@ adapted to the site's palette. `components.json` lets the shadcn CLI add more,
 e.g. `npx shadcn@latest add "https://magicui.design/r/marquee.json"`.
 
 - Magic UI: Border Beam, Blur Fade, Number Ticker, Scroll Progress
-- Aceternity UI: Spotlight, Timeline
+- Aceternity UI: Sparkles, Text Hover Effect
+- Magic UI: Magic Card (partner cards)
 - React Flow (`@xyflow/react`): the closed-loop diagram in `src/components/loop-diagram/`
 - shadcn/ui: button variants
 

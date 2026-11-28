@@ -1,9 +1,10 @@
 import { AnimatePresence, motion } from "motion/react";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Container } from "@/components/section";
 import { Logo } from "@/components/logo";
-import { navLinks } from "@/content/site";
+import { buttonVariants } from "@/components/ui/button";
+import { navLinks, site } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 /** The id of the section currently crossing the upper part of the viewport. */
@@ -67,6 +68,15 @@ export function Header() {
             </a>
           ))}
         </nav>
+
+        <a
+          href={site.contactUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={cn(buttonVariants({ variant: "solid" }), "ml-auto hidden lg:inline-flex")}
+        >
+          Get in touch <ArrowUpRight />
+        </a>
 
         <button
           type="button"
