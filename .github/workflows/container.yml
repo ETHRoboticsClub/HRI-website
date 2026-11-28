@@ -1,0 +1,45 @@
+name: Publish website container
+
+on:
+  push:
+    branches: [main, hercules-container]
+    paths:
+      - ".github/workflows/container.yml"
+      - ".dockerignore"
+      - Dockerfile
+      - index.html
+      - package*.json
+      - public/**
+      - src/**
+      - tsconfig.json
+      - vite.config.ts
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  IMAGE: ghcr.io/ethroboticsclub/hri-website
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Build container
+        run: docker build --tag "$IMAGE:$GITHUB_SHA" .
+      - name: Verify the website and its assets
+        run: |
+          docker run --detach --name hri-site --publish 127.0.0.1:8080:8080 "$IMAGE:$GITHUB_SHA"
+          trap 'docker rm -f hri-site >/dev/null' EXIT
+          page="$(curl --fail --silent --show-error --retry 10 --retry-connrefused http://127.0.0.1:8080/)"
+          grep -q 'Human–Robot Interface' <<< "$page"
+          bundle="$(grep -oE '/assets/index-[A-Za-z0-9_-]+\.js' <<< "$page")"
+          curl --fail --silent --show-error "http://127.0.0.1:8080$bundle" --output /dev/null
+          curl --fail --silent --show-error http://127.0.0.1:8080/assets/prosthetic-hand-concept.webp --output /dev/null
+      - name: Push to GitHub Container Registry
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s' "$GHCR_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE:$GITHUB_SHA"
