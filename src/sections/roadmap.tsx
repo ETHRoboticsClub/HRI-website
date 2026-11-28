@@ -98,7 +98,7 @@ function Step({ milestone, index, play }: { milestone: Milestone; index: number;
             transition={{ delay: reached * SEGMENT, type: "spring", bounce: 0.4, duration: 0.5 }}
             className="absolute top-5 left-0 z-10 lg:top-1/2 lg:-translate-1/2"
           >
-            <span className="flex items-center gap-1.5 rounded-full bg-ink py-1 pr-2.5 pl-2 text-[11px] font-medium tracking-wider whitespace-nowrap text-white uppercase">
+            <span className="flex items-center gap-1.5 rounded-full bg-ink py-1 pr-2.5 pl-2 text-xs font-medium tracking-wider whitespace-nowrap text-white uppercase">
               <span className="size-1.5 animate-pulse rounded-full bg-white motion-reduce:animate-none" />
               Now · {nowLabel}
             </span>
@@ -123,7 +123,7 @@ function Step({ milestone, index, play }: { milestone: Milestone; index: number;
           </span>
           <span
             className={cn(
-              "mt-1 rounded-full border px-3 py-0.5 text-[11px] font-medium tracking-wider whitespace-nowrap uppercase",
+              "mt-1 rounded-full border px-3 py-0.5 text-xs font-medium tracking-wider whitespace-nowrap uppercase",
               current
                 ? "border-white bg-white text-ink"
                 : active

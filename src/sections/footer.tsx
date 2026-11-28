@@ -8,9 +8,19 @@ export function Footer() {
       <Container className="flex flex-col gap-6 text-sm text-muted md:flex-row md:items-center md:justify-between">
         <Logo />
         <p>{site.name} · Student project · Zurich, Switzerland · © 2026</p>
-        <a href={site.clubUrl} className="text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
-          ethrobotics.ch
-        </a>
+        <div className="flex gap-6">
+          <a
+            href={site.joinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink"
+          >
+            Join the team
+          </a>
+          <a href={site.clubUrl} className="text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
+            ethrobotics.ch
+          </a>
+        </div>
       </Container>
     </footer>
   );

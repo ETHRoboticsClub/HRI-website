@@ -45,7 +45,7 @@ export function Header() {
       <Container className="flex h-20 items-center gap-10">
         <Logo />
 
-        <nav aria-label="Main" className="hidden items-center gap-2 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-2 lg:flex">
           {navLinks.map(({ id, label }, index) => (
             <a
               key={id}
@@ -80,7 +80,7 @@ export function Header() {
 
         <button
           type="button"
-          className="ml-auto grid size-10 place-items-center rounded-full border border-ink/20 md:hidden"
+          className="ml-auto grid size-10 place-items-center rounded-full border border-ink/20 lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -99,7 +99,7 @@ export function Header() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: "easeOut" }}
-            className="overflow-hidden border-b border-line md:hidden"
+            className="overflow-hidden border-b border-line lg:hidden"
           >
             <Container className="flex flex-col pb-4">
               {navLinks.map(({ id, label }, index) => (

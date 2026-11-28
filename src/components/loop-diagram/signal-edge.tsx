@@ -73,7 +73,7 @@ export function SignalEdge({
         <div
           style={{ transform: `translate(-50%, -50%) translate(${labelX}px, ${labelY}px)` }}
           className={cn(
-            "nodrag nopan pointer-events-none absolute rounded-full border bg-ink px-3 py-1 text-[13px] whitespace-nowrap transition-colors duration-500",
+            "nodrag nopan pointer-events-none absolute rounded-full border bg-ink px-3 py-1 text-sm whitespace-nowrap transition-colors duration-500",
             phase === "active"
               ? "border-white/60 text-white"
               : phase === "visited"

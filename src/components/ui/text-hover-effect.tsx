@@ -5,7 +5,7 @@
 //   screens see the effect too,
 // - the SVG viewBox hugs the glyphs themselves (not the font's line box), so
 //   the CSS height sets the letter height directly.
-import { animate, motion, useMotionTemplate, useMotionValue, useReducedMotion, useSpring } from "motion/react";
+import { animate, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
@@ -27,17 +27,21 @@ export function TextHoverEffect({
   const id = useId().replace(/:/g, "");
   const svg = useRef<SVGSVGElement>(null);
   const measure = useRef<SVGTextElement>(null);
-  const [viewBox, setViewBox] = useState("0 0 300 100");
+  // The viewBox hugs the glyphs, so its origin is not (0, 0).
+  const [box, setBox] = useState({ x: 0, y: 0, w: 300, h: 100 });
+  const boxRef = useRef(box);
+  boxRef.current = box;
   const [hovered, setHovered] = useState(false);
   const reduceMotion = useReducedMotion();
 
-  // Highlight position, in percent of the SVG box.
+  // Highlight position in percent of the box, converted to SVG user units
+  // (percentages in userSpaceOnUse would be measured from 0, not the origin).
   const x = useMotionValue(50);
   const y = useMotionValue(50);
   const smoothX = useSpring(x, { stiffness: 300, damping: 40 });
   const smoothY = useSpring(y, { stiffness: 300, damping: 40 });
-  const cx = useMotionTemplate`${smoothX}%`;
-  const cy = useMotionTemplate`${smoothY}%`;
+  const cx = useTransform(smoothX, (v) => boxRef.current.x + (boxRef.current.w * v) / 100);
+  const cy = useTransform(smoothY, (v) => boxRef.current.y + (boxRef.current.h * v) / 100);
 
   // Fit the viewBox to the glyph outlines once the web font has loaded.
   // Canvas metrics give the ink bounds; SVG's getBBox only gives the line box.
@@ -55,7 +59,7 @@ export function TextHoverEffect({
       const top = ink.actualBoundingBoxAscent + pad;
       const width = ink.actualBoundingBoxLeft + ink.actualBoundingBoxRight + pad * 2;
       const height = ink.actualBoundingBoxAscent + ink.actualBoundingBoxDescent + pad * 2;
-      setViewBox(`${-left} ${-top} ${width} ${height}`);
+      setBox({ x: -left, y: -top, w: width, h: height });
     };
     fit();
     document.fonts?.ready.then(fit);
@@ -79,7 +83,7 @@ export function TextHoverEffect({
     <svg
       ref={svg}
       aria-hidden="true"
-      viewBox={viewBox}
+      viewBox={`${box.x} ${box.y} ${box.w} ${box.h}`}
       xmlns="http://www.w3.org/2000/svg"
       className={cn("select-none", className)}
       onPointerEnter={(event) => event.pointerType === "mouse" && setHovered(true)}
@@ -97,12 +101,12 @@ export function TextHoverEffect({
             <stop key={i} offset={`${(i / (colors.length - 1)) * 100}%`} stopColor={color} />
           ))}
         </linearGradient>
-        <motion.radialGradient id={`${id}-reveal`} gradientUnits="userSpaceOnUse" r="30%" cx={cx} cy={cy}>
+        <motion.radialGradient id={`${id}-reveal`} gradientUnits="userSpaceOnUse" r={box.w * 0.3} cx={cx} cy={cy}>
           <stop offset="0%" stopColor="white" />
           <stop offset="100%" stopColor="black" />
         </motion.radialGradient>
         <mask id={`${id}-mask`}>
-          <rect x="-50%" y="-50%" width="200%" height="200%" fill={`url(#${id}-reveal)`} />
+          <rect x={box.x} y={box.y} width={box.w} height={box.h} fill={`url(#${id}-reveal)`} />
         </mask>
       </defs>
 
