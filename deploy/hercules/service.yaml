@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: hri-website
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: hri-website
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
