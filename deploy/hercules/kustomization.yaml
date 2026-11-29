@@ -3,3 +3,7 @@ kind: Kustomization
 resources:
   - deployment.yaml
   - service.yaml
+images:
+  - name: hri-website
+    newName: ghcr.io/ethroboticsclub/hri-website
+    digest: sha256:28273cb1411a5612769056657c259dc7e6a22e0290806e0ec6fa47d07c0f740c

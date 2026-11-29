@@ -19,7 +19,6 @@ spec:
           type: RuntimeDefault
       containers:
         - name: website
-          # Pin the published digest in kustomization.yaml before Argo onboarding.
           image: hri-website
           ports:
             - name: http
